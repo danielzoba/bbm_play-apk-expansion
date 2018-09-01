@@ -222,4 +222,9 @@ public class DownloadNotification implements IDownloaderClient {
     public void onServiceConnected(Messenger m) {
     }
 
+
+    public void cancelAllNotifications() {
+    	// mNotificationManager.cancel(NOTIFICATION_ID);
+    	mNotificationManager.cancelAll();
+    }
 }

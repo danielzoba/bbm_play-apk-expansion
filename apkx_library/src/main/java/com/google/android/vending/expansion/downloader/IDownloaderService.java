@@ -80,4 +80,9 @@ public interface IDownloaderService {
      * @param clientMessenger
      */
     void onClientUpdated(Messenger clientMessenger);
+    
+    /**
+     * Notifiers can be removed when app starts.
+     */
+    void requestDeleteNotifications();
 }

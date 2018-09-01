@@ -732,6 +732,11 @@ public abstract class DownloaderService extends CustomIntentService implements I
         this.startService(fileIntent);
     }
 
+    public void requestDeleteNotifications()
+    {
+    	mNotification.cancelAllNotifications();
+    }
+
     public abstract String getPublicKey();
 
     public abstract byte[] getSALT();

@@ -50,6 +50,8 @@ public class DownloaderServiceMarshaller {
             5;
     public static final int MSG_REQUEST_CLIENT_UPDATE =
             6;
+    public static final int MSG_REQUEST_DELETE_NOTIFICATIONS =
+    		7;
 
     public static final String PARAMS_FLAGS = "flags";
     public static final String PARAM_MESSENGER = DownloaderService.EXTRA_MESSAGE_HANDLER;
@@ -104,6 +106,10 @@ public class DownloaderServiceMarshaller {
             bundle.putParcelable(PARAM_MESSENGER, clientMessenger);
             send(MSG_REQUEST_CLIENT_UPDATE, bundle);
         }
+
+        public void requestDeleteNotifications() {
+        	send(MSG_REQUEST_DELETE_NOTIFICATIONS, new Bundle());
+        }
     }
 
     private static class Stub implements IStub {
@@ -131,6 +137,9 @@ public class DownloaderServiceMarshaller {
                         mItf.onClientUpdated((Messenger) msg.getData().getParcelable(
                                 PARAM_MESSENGER));
                         break;
+                    case MSG_REQUEST_DELETE_NOTIFICATIONS:
+                    	mItf.requestDeleteNotifications();
+                    	break;
                 }
             }
         });
