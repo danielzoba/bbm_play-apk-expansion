@@ -20,5 +20,5 @@ android {
 dependencies {
     // compile fileTree(include: ['*.jar'], dir: 'libs')
     implementation "com.android.support:support-compat:26.1.0"
-    compile project(":lvl_library")
+    api project(":lvl_library")
 }
