@@ -23,6 +23,7 @@ import com.google.android.vending.expansion.downloader.Helpers;
 import com.google.android.vending.expansion.downloader.IDownloaderClient;
 
 import android.app.NotificationManager;
+import android.app.NotificationChannel;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.os.Build;
@@ -58,6 +59,8 @@ public class DownloadNotification implements IDownloaderClient {
 
     static final String LOGTAG = "DownloadNotification";
     static final int NOTIFICATION_ID = LOGTAG.hashCode();
+
+    private static final String NOTIFICATION_CHANNEL_ID = "ExpansionFileDownload";
 
     public PendingIntent getClientIntent() {
         return mContentIntent;
@@ -204,8 +207,22 @@ public class DownloadNotification implements IDownloaderClient {
         mLabel = applicationLabel;
         mNotificationManager = (NotificationManager)
                 mContext.getSystemService(Context.NOTIFICATION_SERVICE);
-        mActiveDownloadBuilder = new NotificationCompat.Builder(ctx);
-        mBuilder = new NotificationCompat.Builder(ctx);
+
+        // Create the NotificationChannel, but only on API 26+ because
+        // the NotificationChannel class is new and not in the support library
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            CharSequence name = "ExpansionFiles";
+            String description = "Channel for expansion file download notifications";
+            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, name, importance);
+            channel.setDescription(description);
+            // Register the channel with the system; you can't change the importance
+            // or other notification behaviors after this
+            mNotificationManager.createNotificationChannel(channel);
+        }
+
+        mActiveDownloadBuilder = new NotificationCompat.Builder(ctx, NOTIFICATION_CHANNEL_ID);
+        mBuilder = new NotificationCompat.Builder(ctx, NOTIFICATION_CHANNEL_ID);
 
         // Set Notification category and priorities to something that makes sense for a long
         // lived background task.
