@@ -532,8 +532,8 @@ public abstract class DownloaderService extends CustomIntentService implements I
                 || isFailover != mIsFailover
                 || isCellularConnection != mIsCellularConnection
                 || isRoaming != mIsRoaming || isAtLeast3G != mIsAtLeast3G);
-        if (Constants.LOGVV) {
-            if (mStateChanged) {
+        if (mStateChanged) {
+            if (Constants.LOGVV) {
                 Log.v(LOG_TAG, "Network state changed: ");
                 Log.v(LOG_TAG, "Starting State: " +
                         (isConnected ? "Connected " : "Not Connected ") +
@@ -545,21 +545,20 @@ public abstract class DownloaderService extends CustomIntentService implements I
                         (mIsCellularConnection ? "Cellular " : "WiFi ") +
                         (mIsRoaming ? "Roaming " : "Local ") +
                         (mIsAtLeast3G ? "3G+ " : "<3G "));
+            }
 
-                if (isServiceRunning()) {
-                    if (mIsRoaming) {
-                        mStatus = STATUS_WAITING_FOR_NETWORK;
+            if (isServiceRunning()) {
+                if (mIsRoaming) {
+                    mStatus = STATUS_WAITING_FOR_NETWORK;
+                    mControl = CONTROL_PAUSED;
+                } else if (mIsCellularConnection) {
+                    DownloadsDB db = DownloadsDB.getDB(this);
+                    int flags = db.getFlags();
+                    if (0 == (flags & FLAGS_DOWNLOAD_OVER_CELLULAR)) {
+                        mStatus = STATUS_QUEUED_FOR_WIFI;
                         mControl = CONTROL_PAUSED;
-                    } else if (mIsCellularConnection) {
-                        DownloadsDB db = DownloadsDB.getDB(this);
-                        int flags = db.getFlags();
-                        if (0 == (flags & FLAGS_DOWNLOAD_OVER_CELLULAR)) {
-                            mStatus = STATUS_QUEUED_FOR_WIFI;
-                            mControl = CONTROL_PAUSED;
-                        }
                     }
                 }
-
             }
         }
     }
