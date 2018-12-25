@@ -228,6 +228,7 @@ public class DownloadNotification implements IDownloaderClient {
         // lived background task.
         mActiveDownloadBuilder.setPriority(NotificationCompat.PRIORITY_LOW);
         mActiveDownloadBuilder.setCategory(NotificationCompat.CATEGORY_PROGRESS);
+        mActiveDownloadBuilder.setOnlyAlertOnce(true); // make sure this notification does not constantly alert the user
 
         mBuilder.setPriority(NotificationCompat.PRIORITY_LOW);
         mBuilder.setCategory(NotificationCompat.CATEGORY_PROGRESS);
