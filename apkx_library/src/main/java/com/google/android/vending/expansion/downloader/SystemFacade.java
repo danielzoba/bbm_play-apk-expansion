@@ -53,7 +53,7 @@ class SystemFacade {
 
         NetworkInfo activeInfo = connectivity.getActiveNetworkInfo();
         if (activeInfo == null) {
-            if (Constants.LOGVV) {
+            if (Constants.LOGNET) {
                 Log.v(Constants.TAG, "network is not available");
             }
             return null;
@@ -78,7 +78,7 @@ class SystemFacade {
             return false;
         }
         boolean isRoaming = isMobile && tm.isNetworkRoaming();
-        if (Constants.LOGVV && isRoaming) {
+        if (Constants.LOGNET && isRoaming) {
             Log.v(Constants.TAG, "network is roaming");
         }
         return isRoaming;

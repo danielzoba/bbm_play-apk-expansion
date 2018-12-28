@@ -533,7 +533,7 @@ public abstract class DownloaderService extends CustomIntentService implements I
                 || isCellularConnection != mIsCellularConnection
                 || isRoaming != mIsRoaming || isAtLeast3G != mIsAtLeast3G);
         if (mStateChanged) {
-            if (Constants.LOGVV) {
+            if (Constants.LOGNET) {
                 Log.v(LOG_TAG, "Network state changed: ");
                 Log.v(LOG_TAG, "Starting State: " +
                         (isConnected ? "Connected " : "Not Connected ") +

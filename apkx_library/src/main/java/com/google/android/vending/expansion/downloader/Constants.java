@@ -106,6 +106,9 @@ public class Constants {
     private static final boolean LOCAL_LOGVV = false;
     public static final boolean LOGVV = LOCAL_LOGVV && LOGV;
 
+    /** Extra logging for network and network change handling */
+    public static final boolean LOGNET = true;
+
     /**
      * This download has successfully completed.
      * Warning: there might be other status values that indicate success
