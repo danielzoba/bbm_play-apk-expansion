@@ -461,6 +461,9 @@ public abstract class DownloaderService extends CustomIntentService implements I
      * @param subType
      */
     private void updateNetworkType(int type, int subType) {
+
+        if (Constants.LOGNET) Log.i(LOG_TAG, "updateNetworkType() called with type=" + type  + " and subType=" + subType);
+
         switch (type) {
             case ConnectivityManager.TYPE_WIFI:
             case ConnectivityManager.TYPE_ETHERNET:
@@ -517,21 +520,29 @@ public abstract class DownloaderService extends CustomIntentService implements I
         boolean isCellularConnection = mIsCellularConnection;
         boolean isRoaming = mIsRoaming;
         boolean isAtLeast3G = mIsAtLeast3G;
+
+        if (Constants.LOGNET) Log.i(LOG_TAG, "updateNetworkState() called ");
+
         if (null != info) {
             mIsRoaming = info.isRoaming();
             mIsFailover = info.isFailover();
             mIsConnected = info.isConnected();
             updateNetworkType(info.getType(), info.getSubtype());
+            if (Constants.LOGNET) Log.i(LOG_TAG, "updateNetworkState() called with valid networkInfo");
         } else {
             mIsRoaming = false;
             mIsFailover = false;
             mIsConnected = false;
             updateNetworkType(-1, -1);
+            if (Constants.LOGNET) Log.i(LOG_TAG, "updateNetworkState() called with NULL networkInfo");
         }
         mStateChanged = (mStateChanged || isConnected != mIsConnected
                 || isFailover != mIsFailover
                 || isCellularConnection != mIsCellularConnection
                 || isRoaming != mIsRoaming || isAtLeast3G != mIsAtLeast3G);
+
+        if (Constants.LOGNET) Log.i(LOG_TAG, "updateNetworkState() stateChanged=" + mStateChanged);
+
         if (mStateChanged) {
             if (Constants.LOGNET) {
                 Log.v(LOG_TAG, "Network state changed: ");
