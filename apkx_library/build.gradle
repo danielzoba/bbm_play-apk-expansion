@@ -1,11 +1,11 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 26
+    compileSdkVersion 29
 
     defaultConfig {
-        minSdkVersion 14
-        targetSdkVersion 26
+        minSdkVersion 16
+        targetSdkVersion 29
     }
 
     buildTypes {
@@ -18,6 +18,6 @@ android {
 
 dependencies {
     // compile fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'androidx.core:core:1.0.0'
+    implementation 'androidx.core:core:1.3.2'
     api project(":lvl_library")
 }
